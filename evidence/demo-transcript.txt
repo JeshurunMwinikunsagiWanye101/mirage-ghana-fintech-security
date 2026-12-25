@@ -1,0 +1,14 @@
+Mirage Ghana Fintech Security Monitor — demonstration (synthetic GHS data only)
+
+LOGIN analyst -> HTTP 200
+IMPORT inserted=54 cases_opened=5 summary={"transactions": 54, "flagged": 5, "total_amount_ghs": 202117.28, "flagged_amount_ghs": 106300.0, "by_band": {"MINIMAL": 48, "LOW": 1, "HIGH": 4, "MEDIUM": 1}, "rule_hits": {"OFF_HOURS": 3, "NEW_DEVICE": 4, "HIGH_VALUE": 3, "NEW_BENEFICIARY": 3, "ROUND_AMOUNT": 3, "VELOCITY": 3, "NEW_ACCOUNT": 3}}
+REIMPORT inserted=0 (expected 0 new)
+QUEUE open cases=5; top risk:
+  case #1 score=80 GH-TX-9001 GHS 25,000.00 rules=HIGH_VALUE,NEW_BENEFICIARY,OFF_HOURS,NEW_DEVICE,ROUND_AMOUNT
+  case #4 score=70 GH-TX-9003 GHS 50,000.00 rules=HIGH_VALUE,NEW_BENEFICIARY,OFF_HOURS,ROUND_AMOUNT
+  case #3 score=70 GH-TX-9006 GHS 20,000.00 rules=HIGH_VALUE,VELOCITY,NEW_ACCOUNT,ROUND_AMOUNT
+DECISION case #1 -> ESCALATED
+DECISION case #2 -> CLEARED
+STATS {"transactions": 54, "flagged": 5, "open_cases": 3, "flagged_value_ghs": 106300.0, "by_band": {"HIGH": 4, "LOW": 1, "MEDIUM": 1, "MINIMAL": 48}, "currency": "GHS (synthetic)", "flag_threshold": 40}
+REPORT written: evidence/sample-investigation-report.md (979 chars)
+DASHBOARD GET / -> HTTP 200 contains_ghs_table=True
