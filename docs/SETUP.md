@@ -22,3 +22,8 @@ python -m pytest -q
 
 ## CSV format
 Columns: `tx_ref,account_ref,amount_ghs,tx_type,hour,beneficiary_new,device_new,account_age_days,velocity_last_hour`
+
+## First-run credentials (audit remediation, SEC-01/SEC-02)
+
+There are no default passwords. Before starting the server, set FINTECH_ADMIN_PASSWORD, FINTECH_ANALYST_PASSWORD and FINTECH_VIEWER_PASSWORD in your shell environment (see .env.example for placeholders + optional FINTECH_SESSION_TTL_SECONDS / FINTECH_LOGIN_MAX_ATTEMPTS / FINTECH_LOGIN_LOCKOUT_SECONDS). The app fails fast with a clear message if they are missing. Sessions expire after the TTL (default 8h); repeated failed logins trigger a temporary lockout (429). Tests/demos inject isolated lab passwords explicitly via Settings(seed_passwords=...) against temporary databases only.
+
