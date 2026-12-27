@@ -41,6 +41,12 @@ python scripts/run_demo.py
 ```
 Evidence: [evidence/demo-transcript.txt](evidence/demo-transcript.txt) · [evidence/sample-investigation-report.md](evidence/sample-investigation-report.md)
 
+### Screenshot — transaction risk dashboard (synthetic GHS data)
+
+![Fintech monitoring dashboard — synthetic GHS transactions sorted by risk score with bands and flags](docs/screenshots/dashboard.png)
+
+*Genuine capture from the running application after importing the bundled synthetic dataset (54 transactions; layered anomalies score highest).*
+
 ## Testing
 `python -m pytest -q` — results in `evidence/test-results.txt` (regenerated at final verification).
 
