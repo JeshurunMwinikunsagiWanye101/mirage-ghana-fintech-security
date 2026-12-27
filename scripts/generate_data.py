@@ -17,8 +17,24 @@ COLUMNS = ["tx_ref", "account_ref", "amount_ghs", "tx_type", "hour",
            "beneficiary_new", "device_new", "account_age_days", "velocity_last_hour"]
 
 
+
+import os
+
+
+def _require(condition: bool, detail: object = "demo check failed") -> None:
+    """Fail the demo loudly (works under `python -O`, unlike bare assert)."""
+    if not condition:
+        raise SystemExit(f"Demo check failed: {detail}")
+
+
+_DEMO_PASSWORDS = {
+    "admin": os.environ.get("MIRAGE_DEMO_ADMIN_PASSWORD", "MirageAdmin!2026"),
+    "analyst": os.environ.get("MIRAGE_DEMO_ANALYST_PASSWORD", "MirageAnalyst!2026"),
+    "viewer": os.environ.get("MIRAGE_DEMO_VIEWER_PASSWORD", "MirageViewer!2026"),
+}
+
 def main() -> int:
-    rng = random.Random(42)
+    rng = random.Random(42)  # nosec B311 - seeded RNG for deterministic synthetic demo data
     rows: list[dict[str, object]] = []
     types = ["transfer", "payment", "bill_payment", "deposit", "cashout"]
 
