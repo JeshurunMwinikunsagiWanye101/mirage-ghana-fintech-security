@@ -6,3 +6,10 @@
 - Parameterized SQL; HTML escaping in dashboard.
 - Regulatory note: Bank of Ghana cybersecurity directives and the Data Protection Act, 2012 (Act 843) are relevant context for real Ghanaian deployments — verify current versions/dates with the regulator; this lab does not claim compliance with them.
 - Demo passwords are lab defaults; override via `.env` outside a lab.
+
+## Post-audit hardening (SEC-01/SEC-02)
+
+- No coded default credentials: seed passwords must come from environment variables; create_app fails fast before opening the database if unset.
+- Sessions expire (FINTECH_SESSION_TTL_SECONDS, default 28800, bounded 60..604800) and are enforced on every authenticated request; legacy tokens without expiry are rejected.
+- Login throttling: FINTECH_LOGIN_MAX_ATTEMPTS consecutive failures (default 5) lock the account for FINTECH_LOGIN_LOCKOUT_SECONDS (default 300) with HTTP 429.
+
