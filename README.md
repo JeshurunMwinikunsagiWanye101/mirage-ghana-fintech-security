@@ -1,5 +1,7 @@
 # Mirage Ghana Fintech Fraud and Security Monitoring Simulator
 
+[![CI](https://github.com/JeshurunMwinikunsagiWanye101/mirage-ghana-fintech-security/actions/workflows/ci.yml/badge.svg)](https://github.com/JeshurunMwinikunsagiWanye101/mirage-ghana-fintech-security/actions/workflows/ci.yml)
+
 **Mirage — Cybersecurity Analyst | SOC Operations | Digital Forensics | Detection Engineering | DevSecOps | Application Security**
 
 Status: **Complete — tested locally (see Testing)**
